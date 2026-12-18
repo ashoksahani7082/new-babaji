@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dff5ff">
+<meta name="description" content="Babaji Club official Android app download and daily market schedule.">
+<title>Babaji Club | Official App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f7ff;--panel:rgba(255,255,255,.62);--panel2:rgba(226,246,255,.72);--line:rgba(62,164,220,.28);--gold:#147fb8;--gold2:#075985;--text:#103047;--muted:#54748a}
+*{box-sizing:border-box}
+html{min-height:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;padding:28px 16px 34px;color:var(--text);font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 50% 5%,rgba(94,201,245,.35),transparent 40%),radial-gradient(ellipse at 5% 90%,rgba(77,171,224,.2),transparent 32%),linear-gradient(145deg,#eaf9ff,#cceeff 52%,#f7fcff)}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.glow{position:absolute;width:340px;height:340px;border-radius:50%;filter:blur(85px);opacity:.15;background:#64c9f0;top:-180px;left:calc(50% - 170px)}
+.wrap{position:relative;z-index:1;width:min(100%,470px);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 18px;color:#287ca7;font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+.topline:before,.topline:after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,#43b8e8)}
+.topline:after{transform:scaleX(-1)}
+.card{position:relative;padding:30px 25px 25px;text-align:center;border:1px solid rgba(255,255,255,.78);border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(235,249,255,.58));box-shadow:0 22px 60px rgba(35,123,164,.16),inset 0 1px rgba(255,255,255,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.card:before{content:"";position:absolute;inset:0;border-radius:25px;padding:1px;background:linear-gradient(135deg,rgba(255,255,255,.9),transparent 42%,transparent 72%,rgba(74,177,221,.35));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.logo-ring{width:146px;height:146px;margin:0 auto 20px;padding:4px;border-radius:50%;background:linear-gradient(145deg,#0d78a9,#8be0ff 48%,#176c9b);box-shadow:0 0 0 4px rgba(69,177,220,.1),0 0 28px rgba(44,161,211,.18)}
+.logo-inner{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#fff}
+.logo-inner img{display:block;width:100%;height:100%;object-fit:contain}.babaji-mark{display:grid;place-items:center;width:100%;height:100%;color:#087eae;font-size:82px;font-weight:900;letter-spacing:-6px;text-shadow:3px 4px 0 rgba(134,219,249,.65)}.babaji-mark{display:grid;place-items:center;width:100%;height:100%;color:#087eae;font-size:82px;font-weight:900;letter-spacing:-6px;text-shadow:3px 4px 0 rgba(134,219,249,.65)}
+h1{margin:0;color:#123b56;font-size:clamp(29px,7vw,36px);line-height:1.14;font-weight:850;letter-spacing:-1px}
+h1 span{color:#087eae}
+.subtitle{max-width:330px;margin:10px auto 18px;color:#54748a;font-size:13px;line-height:1.65}
+.status{display:inline-flex;align-items:center;gap:8px;margin-bottom:20px;padding:8px 13px;border:1px solid rgba(50,157,208,.22);border-radius:30px;background:rgba(71,183,228,.1);color:#176e99;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#35b9ed;box-shadow:0 0 9px #35b9ed}
+.download{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:58px;padding:15px 18px;border:1px solid #9be1fa;border-radius:14px;background:linear-gradient(100deg,#138ac4,#55c6f0 55%,#a8eaff);color:#07334b;text-decoration:none;font-size:15px;font-weight:900;letter-spacing:.3px;box-shadow:0 9px 26px rgba(34,151,203,.22),inset 0 1px rgba(255,255,255,.7);transition:transform .2s,filter .2s}
+.download:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.download:focus-visible{outline:3px solid white;outline-offset:4px}
+.download svg{width:20px;height:20px}
+.file-note{margin:10px 0 0;color:#68879a;font-size:10px}
+.market{margin-top:16px;padding:17px;border:1px solid rgba(255,255,255,.82);border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(228,246,255,.6));box-shadow:0 15px 42px rgba(40,132,174,.13);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);text-align:left}
+.market-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.market-head h2{margin:0;color:#126b96;font-size:13px;font-weight:850;letter-spacing:1.1px;text-transform:uppercase}
+.timezone{flex:0 0 auto;padding:6px 8px;border:1px solid rgba(47,157,207,.22);border-radius:30px;color:#176b95;background:rgba(89,190,231,.1);font-size:9px;font-weight:800}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{padding:9px 10px;color:#4e748b;background:rgba(77,177,220,.1);font-size:9px;letter-spacing:1px;text-align:left;text-transform:uppercase}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{text-align:right;border-radius:0 8px 8px 0}
+td{padding:10px;border-bottom:1px solid rgba(65,145,182,.14);color:#173f59;font-size:clamp(20px,5vw,24px);font-weight:800}
+tbody tr:last-child td{border-bottom:0}
+td:last-child{text-align:right;color:#087eae;font-size:clamp(23px,6vw,29px);font-weight:900;font-variant-numeric:tabular-nums}
+.market-note{margin:10px 1px 0;color:#66869a;font-size:11px;line-height:1.5}
+.jodi-rate{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px;margin-top:13px;padding:13px 14px;border:1px solid rgba(47,157,207,.25);border-radius:13px;background:linear-gradient(100deg,rgba(207,241,255,.78),rgba(255,255,255,.82));color:#135b7d}.jodi-rate span{display:block;font-size:14px;font-weight:850;letter-spacing:1.1px;margin-bottom:5px}.jodi-rate strong{font-size:clamp(20px,5.5vw,25px);font-weight:900;color:#087eae;font-variant-numeric:tabular-nums}
+footer{margin-top:17px;text-align:center;color:#64849a;font-size:10px;letter-spacing:.4px}
+@media(max-width:600px){.jodi-rate{grid-template-columns:1fr;gap:10px}.jodi-rate>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.jodi-rate span{margin-bottom:0;flex:0 0 auto}.jodi-rate strong{font-size:clamp(20px,6vw,25px);text-align:right}}
+@media(max-width:390px){body{padding:17px 11px 24px}.card{padding:25px 17px 21px}.logo-ring{width:130px;height:130px}.babaji-mark{font-size:72px}.market{padding:13px}.market-head h2{font-size:11px}td{padding:12px 8px;font-size:19px}.steps{gap:5px}.step{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1212497891735506');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1212497891735506&ev=PageView&noscript=1" alt=""></noscript>
+<!-- End Meta Pixel Code -->
+<style>/* PrimeBoostMedia visible agency branding */
+/* PrimeBoostMedia visible agency branding + safe page scrolling */
+html{overflow-x:hidden;overflow-y:auto;min-height:100%;}body{padding-top:72px!important;overflow-x:hidden!important;overflow-y:auto!important;}
+.pb-brandbar{position:fixed;top:0;left:0;right:0;z-index:10000;min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 12px;background:linear-gradient(100deg,#071426,#102847 55%,#071426);border-bottom:1px solid rgba(224,183,86,.72);box-shadow:0 5px 22px rgba(0,0,0,.2);color:#fff;text-decoration:none;font-family:Inter,Arial,sans-serif;line-height:1.2;}.pb-brandbar .pb-kicker{color:#e5bd62;font-size:9px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;}.pb-brandbar strong{color:#fff;font-size:13px;font-weight:900;letter-spacing:.25px;}.pb-brandbar .pb-domain{padding-left:9px;border-left:1px solid rgba(255,255,255,.28);color:#d4dfed;font-size:10px;font-weight:600;}.pb-brandbar:hover{filter:brightness(1.12);}.pb-brandbar:focus-visible,.pb-attribution a:focus-visible{outline:3px solid #e5bd62;outline-offset:3px;}
+.pb-attribution{width:min(100% - 24px,960px);margin:22px auto 14px!important;padding:16px 18px!important;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;border:1px solid rgba(224,183,86,.55);border-radius:14px;background:linear-gradient(110deg,#071426,#102847 55%,#071426)!important;color:#e5eaf1!important;text-align:center;font:600 11px/1.5 Inter,Arial,sans-serif!important;box-shadow:0 8px 24px rgba(0,0,0,.14);}.pb-attribution .pb-footer-label{color:#e5bd62;font-size:9px;font-weight:900;letter-spacing:1.5px;}.pb-attribution a{color:#fff!important;font-size:13px;font-weight:900;text-decoration:none!important;}.pb-attribution .pb-footer-domain{color:#c4d0df;font-size:10px;}
+@media(max-width:480px){body{padding-top:66px!important}.pb-brandbar{min-height:50px;gap:7px;padding:8px 7px}.pb-brandbar .pb-kicker{font-size:8px;letter-spacing:1px}.pb-brandbar strong{font-size:11px}.pb-brandbar .pb-domain{display:none}.pb-attribution{width:calc(100% - 20px);padding:13px 10px!important;}}
+</style>
+<style id="pb-layout-fix">/* PrimeBoostMedia layout correction: footer below content */body{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:18px!important;min-height:100vh!important}body>.pb-brandbar{position:fixed!important;top:0!important;left:0!important;right:0!important}.pb-attribution{display:flex!important;position:relative!important;inset:auto!important;flex:0 0 auto!important;width:min(100%,960px)!important;max-width:100%!important;margin:0 auto!important}@media(max-width:480px){body{gap:14px!important;padding-bottom:18px!important}.pb-attribution{width:100%!important}}</style>
+<style id="pb-subtle-credit">/* Subtle, client-friendly agency credit */body{padding-top:28px!important}.pb-attribution{display:block!important;width:auto!important;max-width:100%!important;margin:14px auto 8px!important;padding:8px 12px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#929292!important;text-align:center!important;font:400 10px/1.5 Arial,sans-serif!important;letter-spacing:.1px!important}.pb-attribution .pb-footer-label{display:none!important}.pb-attribution a{color:inherit!important;font-size:10px!important;font-weight:500!important;text-decoration:none!important;opacity:.82}.pb-attribution a:hover{text-decoration:underline!important;opacity:1}.pb-attribution .pb-footer-domain{display:none!important}@media(max-width:480px){body{padding-top:16px!important}.pb-attribution{margin:10px auto 6px!important;padding:6px 8px!important}}</style><style id="pb-balanced-credit">/* Balanced, visible agency credit */body{padding-top:28px!important}.pb-attribution{display:block!important;width:auto!important;max-width:100%!important;margin:16px auto 10px!important;padding:10px 12px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#a7a7a7!important;text-align:center!important;font:500 12px/1.6 Arial,sans-serif!important;letter-spacing:.15px!important}.pb-attribution .pb-footer-label{display:inline!important;color:#a7a7a7!important;font-size:11px!important;font-weight:500!important;letter-spacing:.1px!important}.pb-attribution a{color:#d6b66c!important;font-size:12px!important;font-weight:700!important;text-decoration:none!important;opacity:1!important}.pb-attribution a:hover{text-decoration:underline!important}.pb-attribution .pb-footer-domain{display:inline!important;color:#a7a7a7!important;font-size:11px!important;font-weight:500!important}@media(max-width:480px){body{padding-top:16px!important}.pb-attribution{margin:12px auto 8px!important;padding:8px 6px!important;font-size:11px!important}.pb-attribution a{font-size:11px!important}}</style>
+
+
+<style id="babaji-dark-black-gold">
+:root{--bg:#100e0a;--panel:rgba(29,25,18,.94);--panel2:rgba(39,33,23,.96);--line:rgba(196,160,91,.25);--gold:#d0ad68;--gold2:#a98749;--text:#f4ead5;--muted:#b8aa91}
+body{color:#f4ead5!important;background:radial-gradient(ellipse at 50% 4%,rgba(117,87,40,.22),transparent 42%),radial-gradient(ellipse at 8% 88%,rgba(76,58,29,.18),transparent 34%),linear-gradient(145deg,#0b0a08 0%,#17130d 55%,#0d0c09 100%)!important}
+.glow{background:#c5a15a!important;opacity:.12!important}
+.topline{color:#d0b477!important}
+.topline:before,.topline:after{background:linear-gradient(90deg,transparent,#b89550)!important}
+.card{border-color:rgba(210,178,117,.25)!important;background:linear-gradient(145deg,rgba(39,33,24,.97),rgba(23,20,15,.97))!important;box-shadow:0 22px 60px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.045)!important}
+.card:before{background:linear-gradient(135deg,rgba(226,199,145,.28),transparent 42%,transparent 72%,rgba(190,157,93,.20))!important}
+.logo-ring{background:linear-gradient(145deg,#8d6b32,#e2c98e 48%,#9c783c)!important;box-shadow:0 0 0 4px rgba(190,157,93,.10),0 0 28px rgba(160,128,66,.18)!important}
+.logo-inner{background:#17130d!important}
+.babaji-mark{color:#e0c17d!important;text-shadow:3px 4px 0 rgba(94,69,30,.55)!important}
+h1{color:#f7eedc!important}
+h1 span{color:#d6b46d!important}
+.subtitle{color:#c0b39a!important}
+.status{border-color:rgba(205,170,103,.28)!important;background:rgba(199,158,79,.10)!important;color:#e0c17d!important}
+.dot{background:#d0ad68!important;box-shadow:0 0 9px rgba(208,173,104,.65)!important}
+.download{border:1px solid #d8bd83!important;background:linear-gradient(100deg,#9f7b3e,#c9a967 55%,#ead8aa)!important;color:#20190e!important;box-shadow:0 9px 26px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.35)!important}
+.download:hover{filter:brightness(1.08)!important}
+.download:focus-visible{outline:3px solid #e4ca91!important}
+.file-note{color:#aa9b80!important}
+.market{border-color:rgba(210,178,117,.22)!important;background:linear-gradient(145deg,rgba(38,32,23,.97),rgba(23,20,15,.97))!important;box-shadow:0 15px 42px rgba(0,0,0,.35)!important}
+.market-head h2{color:#d7b873!important}
+.timezone{border-color:rgba(205,170,103,.25)!important;color:#dfc17f!important;background:rgba(199,158,79,.09)!important}
+th{color:#c6b58f!important;background:rgba(194,157,85,.11)!important}
+td{border-bottom-color:rgba(190,157,93,.16)!important;color:#f0e4cc!important}
+td:last-child{color:#e0bd73!important}
+.market-note{color:#ad9f85!important}
+.jodi-rate{border-color:rgba(205,170,103,.25)!important;background:linear-gradient(100deg,rgba(74,57,31,.60),rgba(38,32,23,.88))!important;color:#ead9b8!important}
+.jodi-rate strong{color:#e0bd73!important}
+footer{color:#a99b81!important}
+.pb-brandbar{background:linear-gradient(100deg,#050403,#211a10 55%,#050403)!important;border-bottom-color:#c8a966!important}
+.pb-brandbar .pb-kicker{color:#e2c98e!important}
+.pb-brandbar strong{color:#fff7e6!important}
+.pb-brandbar .pb-domain{color:#d9cba9!important}
+.pb-attribution{border-color:rgba(188,157,99,.28)!important;color:#b5a582!important}
+.pb-attribution .pb-footer-label,.pb-attribution a{color:#d0ad68!important}
+.pb-attribution .pb-footer-domain{color:#b5a582!important}
+
+/* Uploaded Babaji Club logo with premium 3D animation */
+.logo-ring{position:relative;isolation:isolate;transform-style:preserve-3d;perspective:1000px;animation:babajiFloat 3.8s ease-in-out infinite;box-shadow:0 0 0 5px rgba(207,171,99,.10),0 14px 32px rgba(0,0,0,.48),0 0 34px rgba(211,174,98,.22)!important}
+.logo-ring:before{content:"";position:absolute;z-index:-1;inset:-8px;border-radius:50%;border:2px solid rgba(220,188,123,.72);box-shadow:0 0 12px rgba(220,188,123,.30),inset 0 0 12px rgba(220,188,123,.16);animation:babajiOrbit 9s linear infinite}
+.logo-ring:after{content:"";position:absolute;z-index:2;inset:7px;border-radius:50%;border:1px solid rgba(255,231,177,.7);box-shadow:inset 0 0 14px rgba(224,190,119,.18);pointer-events:none}
+.logo-inner{position:relative;overflow:hidden;transform-style:preserve-3d;background:radial-gradient(circle at 32% 24%,#514126 0,#211a10 42%,#090806 100%)!important;border:3px solid #c6a15c;box-shadow:inset 0 0 0 2px rgba(255,226,165,.22),inset 0 -12px 22px rgba(0,0,0,.62),0 8px 0 #65491f,0 13px 20px rgba(0,0,0,.48)!important;animation:babajiCoinTurn 7s ease-in-out infinite}
+.logo-inner:before{content:"";position:absolute;inset:-45%;z-index:1;background:linear-gradient(110deg,transparent 38%,rgba(255,241,204,.06) 44%,rgba(255,236,190,.52) 49%,rgba(255,241,204,.08) 54%,transparent 61%);transform:translateX(-70%) rotate(18deg);animation:babajiShine 4.5s ease-in-out infinite;pointer-events:none}
+.babaji-logo-image{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;transform:translateZ(28px);filter:drop-shadow(0 5px 5px rgba(0,0,0,.65));animation:babajiLogoImageGlow 3s ease-in-out infinite}\n.babaji-mark{position:relative;z-index:2;display:grid;place-items:center;color:#f7df9e!important;font-size:86px!important;font-weight:950!important;letter-spacing:-7px!important;transform:translateZ(28px);background:linear-gradient(145deg,#fff0bd 5%,#d9b568 35%,#fff0bb 52%,#9b7132 78%,#f5d992 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 0 #785622) drop-shadow(0 7px 5px rgba(0,0,0,.8));animation:babajiLetterGlow 3s ease-in-out infinite}
+@keyframes babajiLogoImageGlow{0%,100%{filter:drop-shadow(0 5px 5px rgba(0,0,0,.65))}50%{filter:drop-shadow(0 0 13px rgba(255,219,139,.72))}}\n@keyframes babajiFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-8px) rotateX(5deg)}}
+@keyframes babajiCoinTurn{0%,100%{transform:rotateY(-13deg) rotateX(4deg)}50%{transform:rotateY(13deg) rotateX(-4deg)}}
+@keyframes babajiOrbit{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.025)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes babajiShine{0%,18%{transform:translateX(-75%) rotate(18deg)}65%,100%{transform:translateX(75%) rotate(18deg)}}
+@keyframes babajiLetterGlow{0%,100%{filter:drop-shadow(0 3px 0 #785622) drop-shadow(0 7px 5px rgba(0,0,0,.8))}50%{filter:drop-shadow(0 3px 0 #785622) drop-shadow(0 0 13px rgba(255,219,139,.85))}}
+.logo-ring:hover{filter:brightness(1.12)}
+@media(prefers-reduced-motion:reduce){.logo-ring,.logo-ring:before,.logo-inner,.logo-inner:before,.babaji-mark,.babaji-logo-image{animation:none!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="glow"></div></div>
+<main class="wrap">
+  <div class="topline">Welcome to</div>
+  <section class="card" aria-label="Babaji Club Android app">
+    <div class="logo-ring"><div class="logo-inner"><span class="babaji-mark">B</span></div></div>
+    
+    <h1>Babaji <span>Club</span></h1>
+    <p class="subtitle">Your Android app is ready. Download the APK directly to your device.</p>
+    <div class="status"><i class="dot"></i> Android app available</div>
+    <a class="download" href="./thebabajiclub.apk" download="thebabajiclub.apk">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Download APK
+    </a>
+    <p class="file-note">Android application package · Direct download</p>
+  </section>
+  <section class="market" aria-labelledby="market-title">
+    <div class="market-head"><h2 id="market-title">Daily Market Schedule</h2><span class="timezone">IST · UTC+5:30</span></div>
+    <div class="jodi-rate"><div><span>हरूफ रेट</span><strong>₹10 = ₹960</strong></div><div><span>जोड़ी रेट</span><strong>₹100 = ₹9,600</strong></div></div>
+    <table>
+      <thead><tr><th scope="col">Market Name</th><th scope="col" style="text-align:right">Time</th></tr></thead>
+      <tbody>
+        <tr><td>गली</td><td>11:35</td></tr>
+        <tr><td>दिसावर</td><td>4:00</td></tr>
+        <tr><td>गाज़ियाबाद</td><td>9:30</td></tr>
+        <tr><td>फरीदाबाद</td><td>5:50</td></tr>
+      </tbody>
+    </table>
+    <p class="market-note">Times shown as provided in the market schedule; confirm current timings with the official source.</p>
+  </section>
+  <footer>© Babaji Club · Official Android App</footer>
+</main>
+
+<style>
+.pb-attribution{padding:14px 12px;text-align:center;font:500 12px/1.5 Arial,sans-serif;color:#777;background:transparent}.pb-attribution a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+</style>
+</body>
+</html>
